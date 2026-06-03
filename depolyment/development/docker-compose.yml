@@ -1,0 +1,46 @@
+version: '3.7'
+
+services:
+  backend:
+    container_name: demo_backend_container
+    restart: unless-stopped
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env.development
+
+  frontend-react:
+    container_name: demo_frontend_container
+    restart: unless-stopped
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    volumes:
+      - ./frontend/src:/usr/src/app/src
+    ports:
+      - "8005:80"
+
+  redis: 
+    container_name: demo_redis_container 
+    restart: unless-stopped
+    image: redis:8
+    volumes:
+      - demo-redis:/data
+    ports:
+      - "6379:6379"
+
+  mongodb:
+    container_name: demo_mongodb_container
+    restart: unless-stopped
+    image: mongo:8.0.9
+    ports:
+      - "27017:27017"
+    volumes:
+      - demo-mongo:/data/db
+
+volumes:
+  demo-mongo:
+  demo-redis:
